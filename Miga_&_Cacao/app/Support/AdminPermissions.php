@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Str;
+
+final class AdminPermissions
+{
+    public const GUARD = 'web';
+
+    public const DASHBOARD_VIEW = 'dashboard.view';
+
+    public const ROLES_VIEW = 'roles.view';
+
+    public const ROLES_CREATE = 'roles.create';
+
+    public const ROLES_EDIT = 'roles.edit';
+
+    public const ROLES_DELETE = 'roles.delete';
+
+    public const PERMISSIONS_VIEW = 'permissions.view';
+
+    public const PERMISSIONS_CREATE = 'permissions.create';
+
+    public const PERMISSIONS_EDIT = 'permissions.edit';
+
+    public const PERMISSIONS_DELETE = 'permissions.delete';
+
+    public const USERS_VIEW = 'users.view';
+
+    public const USERS_CREATE = 'users.create';
+
+    public const USERS_EDIT = 'users.edit';
+
+    public const USERS_DELETE = 'users.delete';
+
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_SELLER = 'vendedor';
+
+    public const ROLE_CUSTOMER = 'cliente';
+
+    /**
+     * @return list<string>
+     */
+    public static function all(): array
+    {
+        return [
+            self::DASHBOARD_VIEW,
+            self::ROLES_VIEW,
+            self::ROLES_CREATE,
+            self::ROLES_EDIT,
+            self::ROLES_DELETE,
+            self::PERMISSIONS_VIEW,
+            self::PERMISSIONS_CREATE,
+            self::PERMISSIONS_EDIT,
+            self::PERMISSIONS_DELETE,
+            self::USERS_VIEW,
+            self::USERS_CREATE,
+            self::USERS_EDIT,
+            self::USERS_DELETE,
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function labels(): array
+    {
+        return [
+            self::DASHBOARD_VIEW => 'Acceder al panel administrativo',
+            self::ROLES_VIEW => 'Ver roles',
+            self::ROLES_CREATE => 'Crear roles',
+            self::ROLES_EDIT => 'Editar roles',
+            self::ROLES_DELETE => 'Eliminar roles',
+            self::PERMISSIONS_VIEW => 'Ver permisos',
+            self::PERMISSIONS_CREATE => 'Crear permisos',
+            self::PERMISSIONS_EDIT => 'Editar permisos',
+            self::PERMISSIONS_DELETE => 'Eliminar permisos',
+            self::USERS_VIEW => 'Ver usuarios',
+            self::USERS_CREATE => 'Crear usuarios',
+            self::USERS_EDIT => 'Editar usuarios',
+            self::USERS_DELETE => 'Eliminar usuarios',
+        ];
+    }
+
+    public static function label(string $permission): string
+    {
+        return self::labels()[$permission] ?? $permission;
+    }
+
+    /**
+     * @return array<string, list<string>>
+     */
+    public static function defaultRoles(): array
+    {
+        return [
+            self::ROLE_ADMIN => self::all(),
+            self::ROLE_SELLER => [self::DASHBOARD_VIEW],
+            self::ROLE_CUSTOMER => [],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public static function roleLabels(): array
+    {
+        return [
+            self::ROLE_ADMIN => 'Administrador',
+            self::ROLE_SELLER => 'Vendedor',
+            self::ROLE_CUSTOMER => 'Cliente',
+        ];
+    }
+
+    public static function roleLabel(string $role): string
+    {
+        return self::roleLabels()[$role] ?? Str::headline($role);
+    }
+}

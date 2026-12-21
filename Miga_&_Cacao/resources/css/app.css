@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    section[id] {
+        scroll-margin-top: 6rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    .eyebrow {
+        @apply font-body text-[0.7rem] font-bold uppercase tracking-[0.28em];
+    }
+
+    .btn-brand {
+        @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-espresso px-7 py-3.5 text-center font-body text-[0.78rem] font-bold uppercase tracking-[0.16em] text-cream shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-caramel hover:text-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    }
+
+    .btn-outline-brand {
+        @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-espresso/25 px-7 py-3.5 text-center font-body text-[0.78rem] font-bold uppercase tracking-[0.16em] text-espresso transition duration-300 hover:-translate-y-0.5 hover:border-caramel hover:bg-ivory hover:text-cacao focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+    }
+
+    .nav-link {
+        @apply relative py-2 font-body text-[0.78rem] font-bold uppercase tracking-[0.18em] text-chocolate transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-caramel after:transition-transform after:duration-300 hover:text-cacao hover:after:scale-x-100;
+    }
+
+    .nav-link-light {
+        @apply relative py-2 font-body text-[0.78rem] font-bold uppercase tracking-[0.18em] text-cream/80 transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-gold hover:after:scale-x-100;
+    }
+
+    .prose {
+        --tw-prose-body: #493025;
+        --tw-prose-headings: #291a16;
+        --tw-prose-lead: #493025;
+        --tw-prose-links: #79523c;
+        --tw-prose-bold: #291a16;
+        --tw-prose-counters: #bd8245;
+        --tw-prose-bullets: #bd8245;
+        --tw-prose-hr: rgba(41, 26, 22, 0.15);
+        --tw-prose-quotes: #79523c;
+        --tw-prose-quote-borders: #bd8245;
+        --tw-prose-captions: #79523c;
+        --tw-prose-code: #291a16;
+        --tw-prose-pre-code: #f1e5d2;
+        --tw-prose-pre-bg: #291a16;
+        --tw-prose-th-borders: #bd8245;
+        --tw-prose-td-borders: rgba(41, 26, 22, 0.15);
+    }
+
+    .prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+        font-family: 'Playfair Display', serif;
+    }
+}
+
+@layer utilities {
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .js [data-reveal] {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+}
+
+[data-site-header].is-scrolled {
+    box-shadow: 0 16px 40px -30px rgba(41, 26, 22, 0.55);
+}
+
+[x-cloak] {
+    display: none;
+}
