@@ -54,6 +54,14 @@ final class AdminPermissions
 
     public const SETTINGS_EDIT = 'settings.edit';
 
+    public const PAYMENTS_VIEW = 'payments.view';
+
+    public const PAYMENTS_CREATE = 'payments.create';
+
+    public const PAYMENTS_EDIT = 'payments.edit';
+
+    public const PAYMENTS_DELETE = 'payments.delete';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SELLER = 'vendedor';
@@ -89,6 +97,10 @@ final class AdminPermissions
             self::PRODUCTS_DELETE,
             self::SETTINGS_VIEW,
             self::SETTINGS_EDIT,
+            self::PAYMENTS_VIEW,
+            self::PAYMENTS_CREATE,
+            self::PAYMENTS_EDIT,
+            self::PAYMENTS_DELETE,
         ];
     }
 
@@ -121,6 +133,10 @@ final class AdminPermissions
             self::PRODUCTS_DELETE => 'Eliminar productos',
             self::SETTINGS_VIEW => 'Ver configuración de la tienda',
             self::SETTINGS_EDIT => 'Editar configuración de la tienda',
+            self::PAYMENTS_VIEW => 'Ver pasarelas de pago',
+            self::PAYMENTS_CREATE => 'Crear métodos de pago',
+            self::PAYMENTS_EDIT => 'Editar métodos de pago',
+            self::PAYMENTS_DELETE => 'Eliminar métodos de pago',
         ];
     }
 

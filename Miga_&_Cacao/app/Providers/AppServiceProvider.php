@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Livewire\Admin\PaymentMethodsManager;
 use App\Livewire\Admin\StoreAddressForm;
 use App\Livewire\Profile\UpdateProfileInformationForm;
 use Illuminate\Support\ServiceProvider;
@@ -28,5 +29,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
         Livewire::component('admin.store-address-form', StoreAddressForm::class);
+        Livewire::component('admin.payment-methods-manager', PaymentMethodsManager::class);
     }
 }

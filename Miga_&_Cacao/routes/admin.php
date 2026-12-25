@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\RoleController;
@@ -117,4 +118,8 @@ Route::middleware([
     Route::get('/configuracion', [SettingController::class, 'edit'])
         ->middleware('permission:'.AdminPermissions::SETTINGS_VIEW)
         ->name('settings.edit');
+
+    Route::get('/pagos', [PaymentMethodController::class, 'index'])
+        ->middleware('permission:'.AdminPermissions::PAYMENTS_VIEW)
+        ->name('payments.index');
 });

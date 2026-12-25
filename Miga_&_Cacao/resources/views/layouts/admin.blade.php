@@ -186,6 +186,22 @@
                         </a>
                     @endcan
 
+                    @can('payments.view')
+                        <a
+                            href="{{ route('admin.payments.index') }}"
+                            @class([
+                                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                                'bg-cream/10 text-cream' => request()->routeIs('admin.payments.*'),
+                                'text-cream/70 hover:bg-cream/5 hover:text-cream' => ! request()->routeIs('admin.payments.*'),
+                            ])
+                        >
+                            <svg class="h-5 w-5 text-gold" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+                            </svg>
+                            Pagos
+                        </a>
+                    @endcan
+
                     <a
                         href="{{ url('/') }}"
                         class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-cream/70 transition hover:bg-cream/5 hover:text-cream"
