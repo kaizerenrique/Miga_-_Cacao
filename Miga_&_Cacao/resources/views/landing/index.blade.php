@@ -1,7 +1,7 @@
 <x-landing.layout>
     <x-landing.hero />
-    <x-landing.categories />
-    <x-landing.featured-products />
+    <x-landing.categories :categories="$categories" />
+    <x-landing.featured-products :products="$featuredProducts" :bcv-rate="$bcvRate" />
     <x-landing.about />
     <x-landing.gallery />
     <x-landing.contact />

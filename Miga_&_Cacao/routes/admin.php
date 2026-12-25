@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Support\AdminPermissions;
@@ -72,4 +74,42 @@ Route::middleware([
     Route::delete('/usuarios/{user}', [UserController::class, 'destroy'])
         ->middleware('permission:'.AdminPermissions::USERS_DELETE)
         ->name('users.destroy');
+
+    Route::get('/categorias', [CategoryController::class, 'index'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_VIEW)
+        ->name('categories.index');
+    Route::get('/categorias/create', [CategoryController::class, 'create'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_CREATE)
+        ->name('categories.create');
+    Route::post('/categorias', [CategoryController::class, 'store'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_CREATE)
+        ->name('categories.store');
+    Route::get('/categorias/{category}/edit', [CategoryController::class, 'edit'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_EDIT)
+        ->name('categories.edit');
+    Route::put('/categorias/{category}', [CategoryController::class, 'update'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_EDIT)
+        ->name('categories.update');
+    Route::delete('/categorias/{category}', [CategoryController::class, 'destroy'])
+        ->middleware('permission:'.AdminPermissions::CATEGORIES_DELETE)
+        ->name('categories.destroy');
+
+    Route::get('/productos', [ProductController::class, 'index'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_VIEW)
+        ->name('products.index');
+    Route::get('/productos/create', [ProductController::class, 'create'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_CREATE)
+        ->name('products.create');
+    Route::post('/productos', [ProductController::class, 'store'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_CREATE)
+        ->name('products.store');
+    Route::get('/productos/{product}/edit', [ProductController::class, 'edit'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_EDIT)
+        ->name('products.edit');
+    Route::put('/productos/{product}', [ProductController::class, 'update'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_EDIT)
+        ->name('products.update');
+    Route::delete('/productos/{product}', [ProductController::class, 'destroy'])
+        ->middleware('permission:'.AdminPermissions::PRODUCTS_DELETE)
+        ->name('products.destroy');
 });

@@ -34,6 +34,22 @@ final class AdminPermissions
 
     public const USERS_DELETE = 'users.delete';
 
+    public const CATEGORIES_VIEW = 'categories.view';
+
+    public const CATEGORIES_CREATE = 'categories.create';
+
+    public const CATEGORIES_EDIT = 'categories.edit';
+
+    public const CATEGORIES_DELETE = 'categories.delete';
+
+    public const PRODUCTS_VIEW = 'products.view';
+
+    public const PRODUCTS_CREATE = 'products.create';
+
+    public const PRODUCTS_EDIT = 'products.edit';
+
+    public const PRODUCTS_DELETE = 'products.delete';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SELLER = 'vendedor';
@@ -59,6 +75,14 @@ final class AdminPermissions
             self::USERS_CREATE,
             self::USERS_EDIT,
             self::USERS_DELETE,
+            self::CATEGORIES_VIEW,
+            self::CATEGORIES_CREATE,
+            self::CATEGORIES_EDIT,
+            self::CATEGORIES_DELETE,
+            self::PRODUCTS_VIEW,
+            self::PRODUCTS_CREATE,
+            self::PRODUCTS_EDIT,
+            self::PRODUCTS_DELETE,
         ];
     }
 
@@ -81,6 +105,14 @@ final class AdminPermissions
             self::USERS_CREATE => 'Crear usuarios',
             self::USERS_EDIT => 'Editar usuarios',
             self::USERS_DELETE => 'Eliminar usuarios',
+            self::CATEGORIES_VIEW => 'Ver categorías',
+            self::CATEGORIES_CREATE => 'Crear categorías',
+            self::CATEGORIES_EDIT => 'Editar categorías',
+            self::CATEGORIES_DELETE => 'Eliminar categorías',
+            self::PRODUCTS_VIEW => 'Ver productos',
+            self::PRODUCTS_CREATE => 'Crear productos',
+            self::PRODUCTS_EDIT => 'Editar productos',
+            self::PRODUCTS_DELETE => 'Eliminar productos',
         ];
     }
 
@@ -96,7 +128,13 @@ final class AdminPermissions
     {
         return [
             self::ROLE_ADMIN => self::all(),
-            self::ROLE_SELLER => [self::DASHBOARD_VIEW],
+            self::ROLE_SELLER => [
+                self::DASHBOARD_VIEW,
+                self::CATEGORIES_VIEW,
+                self::PRODUCTS_VIEW,
+                self::PRODUCTS_CREATE,
+                self::PRODUCTS_EDIT,
+            ],
             self::ROLE_CUSTOMER => [],
         ];
     }

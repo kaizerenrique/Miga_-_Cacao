@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Permission;
+use App\Models\Product;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\AdminPermissions;
@@ -17,6 +19,8 @@ class DashboardController extends Controller
             'rolesCount' => Role::query()->where('guard_name', AdminPermissions::GUARD)->count(),
             'permissionsCount' => Permission::query()->where('guard_name', AdminPermissions::GUARD)->count(),
             'usersCount' => User::query()->count(),
+            'categoriesCount' => Category::query()->count(),
+            'productsCount' => Product::query()->count(),
         ]);
     }
 }

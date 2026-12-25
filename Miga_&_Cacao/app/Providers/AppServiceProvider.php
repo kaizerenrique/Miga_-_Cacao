@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Livewire\Profile\UpdateProfileInformationForm;
 use Illuminate\Support\ServiceProvider;
+use Kaizerenrique\Consultabcv\Consultabcv;
 use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
@@ -13,7 +14,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(Consultabcv::class, fn () => new Consultabcv(
+            url: (string) config('bcv.url', 'https://bcv.org.ve/'),
+            verifySsl: (bool) config('bcv.verify_ssl', false),
+        ));
     }
 
     /**

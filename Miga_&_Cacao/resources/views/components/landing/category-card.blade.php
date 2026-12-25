@@ -1,4 +1,4 @@
-@props(['image', 'title', 'description', 'href' => '#productos'])
+@props(['imageUrl', 'title', 'description', 'href' => '#productos'])
 
 <a
     href="{{ $href }}"
@@ -7,7 +7,7 @@
 >
     <div class="aspect-[4/5] overflow-hidden">
         <img
-            src="{{ asset('images/landing/' . $image) }}"
+            src="{{ $imageUrl }}"
             alt="{{ $title }}"
             loading="lazy"
             class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
