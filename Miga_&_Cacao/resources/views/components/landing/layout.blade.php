@@ -1,4 +1,7 @@
-@props(['title' => 'Miga & Cacao — Insumos y repostería artesanal'])
+@props([
+    'title' => 'Miga & Cacao — Insumos y repostería artesanal',
+    'storeAddress' => null,
+])
 
 @php
     $brandLogo = asset('images/brand/' . rawurlencode('logotipo oficial para Miga & Cacao.png'));
@@ -41,6 +44,6 @@
         {{ $slot }}
     </main>
 
-    <x-landing.footer :logo="$brandLogo" />
+    <x-landing.footer :logo="$brandLogo" :address="$storeAddress['formatted'] ?? null" :reference="$storeAddress['reference'] ?? null" />
 </body>
 </html>

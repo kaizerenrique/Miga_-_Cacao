@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "99c7028ec1248c8969422d2f9dd376e5",
+    "content-hash": "6863bf9b715e8412031332dc05a52e62",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -1261,6 +1261,62 @@
                 "source": "https://github.com/kaizerenrique/Consultabcv/tree/main"
             },
             "time": "2026-12-25T00:51:29+00:00"
+        },
+        {
+            "name": "kaizerenrique/venezuelageo",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/kaizerenrique/venezuelageo.git",
+                "reference": "52f8a0c5b9240d4ffe7427dc5b1ab65b745b23f6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/kaizerenrique/venezuelageo/zipball/52f8a0c5b9240d4ffe7427dc5b1ab65b745b23f6",
+                "reference": "52f8a0c5b9240d4ffe7427dc5b1ab65b745b23f6",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/validation": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "Venezuelageo": "Kaizerenrique\\Venezuelageo\\Facades\\Venezuelageo"
+                    },
+                    "providers": [
+                        "Kaizerenrique\\Venezuelageo\\VenezuelageoServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Kaizerenrique\\Venezuelageo\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "kaizerenrique",
+                    "email": "kayserenrique@gmail.com"
+                }
+            ],
+            "description": "Datos geográficos de Venezuela (estados, municipios, parroquias y ciudades) y bancos con sus códigos para Pago Móvil.",
+            "support": {
+                "issues": "https://github.com/kaizerenrique/venezuelageo/issues",
+                "source": "https://github.com/kaizerenrique/venezuelageo/tree/v1.0.0"
+            },
+            "time": "2026-12-25T03:32:31+00:00"
         },
         {
             "name": "laravel/fortify",

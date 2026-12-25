@@ -1,3 +1,5 @@
+@props(['storeAddress' => null])
+
 <section id="contacto" class="bg-cream py-20 lg:py-28">
     <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div class="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
@@ -74,6 +76,24 @@
                             <span class="mt-1 block text-xs text-chocolate/70">Retiro y delivery coordinado</span>
                         </span>
                     </div>
+
+                    @if (! empty($storeAddress['formatted']))
+                        <div class="flex items-start gap-4 rounded-2xl border border-espresso/10 bg-ivory p-5 sm:col-span-2">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cream text-cacao">
+                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                            </span>
+                            <span>
+                                <span class="block text-[0.62rem] font-bold uppercase tracking-[0.2em] text-cacao">Dirección</span>
+                                <span class="mt-1 block font-display text-lg leading-snug text-espresso">{{ $storeAddress['formatted'] }}</span>
+                                @if (! empty($storeAddress['reference']))
+                                    <span class="mt-1 block text-xs text-chocolate/70">{{ $storeAddress['reference'] }}</span>
+                                @endif
+                            </span>
+                        </div>
+                    @endif
                 </div>
             </div>
 

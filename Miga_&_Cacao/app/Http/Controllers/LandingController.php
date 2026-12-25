@@ -5,11 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\BcvExchangeRate;
+use App\Support\StoreAddress;
 use Illuminate\View\View;
 
 class LandingController extends Controller
 {
-    public function __construct(private readonly BcvExchangeRate $bcvRate) {}
+    public function __construct(
+        private readonly BcvExchangeRate $bcvRate,
+        private readonly StoreAddress $storeAddress,
+    ) {}
 
     public function index(): View
     {
@@ -33,6 +37,7 @@ class LandingController extends Controller
             'categories' => $categories,
             'featuredProducts' => $featuredProducts,
             'bcvRate' => $this->bcvRate->current(),
+            'storeAddress' => $this->storeAddress->summary(),
         ]);
     }
 }

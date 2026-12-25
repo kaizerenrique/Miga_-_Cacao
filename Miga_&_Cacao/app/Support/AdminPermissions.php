@@ -50,6 +50,10 @@ final class AdminPermissions
 
     public const PRODUCTS_DELETE = 'products.delete';
 
+    public const SETTINGS_VIEW = 'settings.view';
+
+    public const SETTINGS_EDIT = 'settings.edit';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SELLER = 'vendedor';
@@ -83,6 +87,8 @@ final class AdminPermissions
             self::PRODUCTS_CREATE,
             self::PRODUCTS_EDIT,
             self::PRODUCTS_DELETE,
+            self::SETTINGS_VIEW,
+            self::SETTINGS_EDIT,
         ];
     }
 
@@ -113,6 +119,8 @@ final class AdminPermissions
             self::PRODUCTS_CREATE => 'Crear productos',
             self::PRODUCTS_EDIT => 'Editar productos',
             self::PRODUCTS_DELETE => 'Eliminar productos',
+            self::SETTINGS_VIEW => 'Ver configuración de la tienda',
+            self::SETTINGS_EDIT => 'Editar configuración de la tienda',
         ];
     }
 

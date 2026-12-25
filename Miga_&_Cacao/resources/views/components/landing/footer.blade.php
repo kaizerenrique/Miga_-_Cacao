@@ -1,4 +1,4 @@
-@props(['logo'])
+@props(['logo', 'address' => null, 'reference' => null])
 
 <footer class="bg-espresso text-cream">
     <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
@@ -86,6 +86,14 @@
                     <li>
                         <a href="tel:+584121234567" class="transition hover:text-gold">+58 412 123 4567</a>
                     </li>
+                    @if ($address)
+                        <li>
+                            {{ $address }}
+                            @if ($reference)
+                                <span class="block text-xs text-cream/55">{{ $reference }}</span>
+                            @endif
+                        </li>
+                    @endif
                     <li>Lun – Sáb · 9:00 a 18:00</li>
                     <li>Retiro y delivery coordinado</li>
                 </ul>

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Livewire\Admin\StoreAddressForm;
 use App\Livewire\Profile\UpdateProfileInformationForm;
 use Illuminate\Support\ServiceProvider;
 use Kaizerenrique\Consultabcv\Consultabcv;
@@ -26,5 +27,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
+        Livewire::component('admin.store-address-form', StoreAddressForm::class);
     }
 }

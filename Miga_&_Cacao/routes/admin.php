@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Support\AdminPermissions;
 use Illuminate\Support\Facades\Route;
@@ -112,4 +113,8 @@ Route::middleware([
     Route::delete('/productos/{product}', [ProductController::class, 'destroy'])
         ->middleware('permission:'.AdminPermissions::PRODUCTS_DELETE)
         ->name('products.destroy');
+
+    Route::get('/configuracion', [SettingController::class, 'edit'])
+        ->middleware('permission:'.AdminPermissions::SETTINGS_VIEW)
+        ->name('settings.edit');
 });
