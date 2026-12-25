@@ -33,6 +33,9 @@ class OrderPayment extends Model
         'type',
         'label',
         'status',
+        'verified_at',
+        'verified_by',
+        'review_notes',
         'reference',
         'proof_path',
         'amount_usd',
@@ -43,6 +46,7 @@ class OrderPayment extends Model
     protected function casts(): array
     {
         return [
+            'verified_at' => 'datetime',
             'amount_usd' => 'decimal:2',
             'amount_bs' => 'decimal:2',
             'details' => 'array',
@@ -63,6 +67,14 @@ class OrderPayment extends Model
     public function paymentMethod(): BelongsTo
     {
         return $this->belongsTo(PaymentMethod::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function verifiedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by');
     }
 
     public function statusLabel(): string

@@ -3,6 +3,7 @@
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ClientOrderController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,7 @@ Route::middleware([
     'verified',
 ])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::get('/mis-pedidos', [ClientOrderController::class, 'index'])->name('account.orders.index');
     Route::get('/pedidos/{order}/confirmacion', [OrderController::class, 'confirmation'])->name('orders.confirmation');
 
     Route::get('/dashboard', function () {

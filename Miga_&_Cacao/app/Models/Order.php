@@ -6,12 +6,15 @@ use App\Support\Currency;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
     public const STATUS_PENDING = 'pendiente';
 
     public const STATUS_PAYMENT_REVIEW = 'pago_en_revision';
+
+    public const STATUS_PAYMENT_REJECTED = 'pago_rechazado';
 
     public const STATUS_PAID = 'pagado';
 
@@ -31,6 +34,7 @@ class Order extends Model
     public const STATUSES = [
         self::STATUS_PENDING => 'Pendiente',
         self::STATUS_PAYMENT_REVIEW => 'Pago en revisión',
+        self::STATUS_PAYMENT_REJECTED => 'Pago rechazado',
         self::STATUS_PAID => 'Pagado',
         self::STATUS_PREPARING => 'En preparación',
         self::STATUS_READY => 'Listo',
@@ -63,10 +67,13 @@ class Order extends Model
         'delivery_address',
         'delivery_reference',
         'customer_notes',
+        'admin_notes',
         'subtotal_usd',
         'total_usd',
         'exchange_rate',
         'total_bs',
+        'cancelled_at',
+        'stock_restored_at',
     ];
 
     protected function casts(): array
@@ -76,6 +83,8 @@ class Order extends Model
             'total_usd' => 'decimal:2',
             'exchange_rate' => 'decimal:2',
             'total_bs' => 'decimal:2',
+            'cancelled_at' => 'datetime',
+            'stock_restored_at' => 'datetime',
         ];
     }
 
@@ -101,6 +110,19 @@ class Order extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(OrderPayment::class);
+    }
+
+    /**
+     * @return HasOne<OrderPayment, $this>
+     */
+    public function latestPayment(): HasOne
+    {
+        return $this->hasOne(OrderPayment::class)->latestOfMany();
+    }
+
+    public function isCancelled(): bool
+    {
+        return $this->status === self::STATUS_CANCELLED;
     }
 
     public function statusLabel(): string

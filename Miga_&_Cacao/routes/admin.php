@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PaymentMethodController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProductController;
@@ -122,4 +123,20 @@ Route::middleware([
     Route::get('/pagos', [PaymentMethodController::class, 'index'])
         ->middleware('permission:'.AdminPermissions::PAYMENTS_VIEW)
         ->name('payments.index');
+
+    Route::get('/pedidos', [OrderController::class, 'index'])
+        ->middleware('permission:'.AdminPermissions::ORDERS_VIEW)
+        ->name('orders.index');
+    Route::get('/pedidos/{order}', [OrderController::class, 'show'])
+        ->middleware('permission:'.AdminPermissions::ORDERS_VIEW)
+        ->name('orders.show');
+    Route::put('/pedidos/{order}/estado', [OrderController::class, 'updateStatus'])
+        ->middleware('permission:'.AdminPermissions::ORDERS_EDIT)
+        ->name('orders.status.update');
+    Route::put('/pedidos/{order}/pagos/{payment}/aprobar', [OrderController::class, 'approvePayment'])
+        ->middleware('permission:'.AdminPermissions::ORDERS_PAYMENTS)
+        ->name('orders.payments.approve');
+    Route::put('/pedidos/{order}/pagos/{payment}/rechazar', [OrderController::class, 'rejectPayment'])
+        ->middleware('permission:'.AdminPermissions::ORDERS_PAYMENTS)
+        ->name('orders.payments.reject');
 });

@@ -5,6 +5,105 @@
         description="Gestiona el acceso y los módulos de administración de Miga & Cacao."
     />
 
+    <div class="grid gap-5 sm:grid-cols-3">
+        <article class="rounded-2xl border border-espresso/10 bg-ivory p-6 shadow-card">
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-cacao">Pedidos totales</p>
+            <p class="mt-2 font-display text-4xl font-semibold text-espresso">{{ $ordersCount }}</p>
+            <p class="mt-3 text-sm leading-relaxed text-chocolate/75">
+                Pedidos registrados desde la tienda en línea.
+            </p>
+            @can('orders.view')
+                <a href="{{ route('admin.orders.index') }}" class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cacao transition hover:text-caramel">
+                    Gestionar pedidos
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            @endcan
+        </article>
+
+        <article class="rounded-2xl border border-espresso/10 bg-ivory p-6 shadow-card">
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-cacao">Pendientes de verificación</p>
+            <p class="mt-2 font-display text-4xl font-semibold text-espresso">{{ $pendingOrdersCount }}</p>
+            <p class="mt-3 text-sm leading-relaxed text-chocolate/75">
+                Pedidos en revisión de pago o con pago rechazado por atender.
+            </p>
+            @can('orders.view')
+                <a href="{{ route('admin.orders.index', ['status' => \App\Models\Order::STATUS_PAYMENT_REVIEW]) }}" class="mt-4 inline-flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cacao transition hover:text-caramel">
+                    Revisar pagos
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+            @endcan
+        </article>
+
+        <article class="rounded-2xl border border-espresso/10 bg-ivory p-6 shadow-card">
+            <p class="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-cacao">Ventas del mes</p>
+            <p class="mt-2 font-display text-4xl font-semibold text-espresso">{{ \App\Support\Currency::usd($monthSalesUsd) }}</p>
+            <p class="mt-3 text-sm leading-relaxed text-chocolate/75">
+                {{ $monthOrdersCount }} {{ $monthOrdersCount === 1 ? 'pedido registrado' : 'pedidos registrados' }} este mes.
+                Solo incluye pedidos pagados en adelante.
+            </p>
+        </article>
+    </div>
+
+    @can('orders.view')
+        <div class="mt-8 overflow-hidden rounded-2xl border border-espresso/10 bg-ivory shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-espresso/10 px-6 py-4">
+                <h3 class="font-display text-xl font-semibold text-espresso">Pedidos recientes</h3>
+                <a href="{{ route('admin.orders.index') }}" class="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-cacao transition hover:text-caramel">
+                    Ver todos
+                </a>
+            </div>
+
+            @if ($recentOrders->isEmpty())
+                <p class="px-6 py-8 text-center text-sm text-chocolate/70">Aún no hay pedidos registrados.</p>
+            @else
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-espresso/10 text-left text-sm">
+                        <thead class="bg-cream/60 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-cacao">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Pedido</th>
+                                <th scope="col" class="px-6 py-3">Cliente</th>
+                                <th scope="col" class="px-6 py-3 text-right">Total</th>
+                                <th scope="col" class="px-6 py-3">Estado</th>
+                                <th scope="col" class="px-6 py-3 text-right">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-espresso/5">
+                            @foreach ($recentOrders as $order)
+                                <tr class="align-top transition hover:bg-cream/40">
+                                    <td class="px-6 py-3 whitespace-nowrap">
+                                        <a href="{{ route('admin.orders.show', $order) }}" class="font-semibold text-espresso underline decoration-caramel/60 decoration-2 underline-offset-4 hover:text-cacao">
+                                            {{ $order->number }}
+                                        </a>
+                                        <p class="mt-1 text-xs text-chocolate/60">{{ $order->created_at?->format('d/m/Y H:i') }}</p>
+                                    </td>
+                                    <td class="px-6 py-3">
+                                        <p class="font-medium text-espresso">{{ $order->customer_name }}</p>
+                                        <p class="mt-0.5 text-xs text-chocolate/60">{{ $order->customer_email }}</p>
+                                    </td>
+                                    <td class="px-6 py-3 text-right font-semibold text-espresso whitespace-nowrap">
+                                        {{ $order->formattedTotalUsd() }}
+                                    </td>
+                                    <td class="px-6 py-3 whitespace-nowrap">
+                                        <x-order-status-badge :status="$order->status" :label="$order->statusLabel()" />
+                                    </td>
+                                    <td class="px-6 py-3 text-right">
+                                        <x-admin.button-link variant="secondary" :href="route('admin.orders.show', $order)">Ver</x-admin.button-link>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+    @endcan
+
+    <h3 class="mt-10 font-display text-xl font-semibold text-espresso">Accesos y catálogo</h3>
+
     <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <article class="rounded-2xl border border-espresso/10 bg-ivory p-6 shadow-card">
             <div class="flex items-start justify-between gap-4">

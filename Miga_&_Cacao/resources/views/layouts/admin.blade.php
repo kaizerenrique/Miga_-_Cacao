@@ -166,6 +166,42 @@
                     @endcan
                 </div>
 
+                @can('orders.view')
+                    <p class="mt-8 px-3 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-gold/80">Ventas</p>
+
+                    <div class="mt-3 space-y-1">
+                        <a
+                            href="{{ route('admin.orders.index') }}"
+                            @class([
+                                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                                'bg-cream/10 text-cream' => request()->routeIs('admin.orders.*'),
+                                'text-cream/70 hover:bg-cream/5 hover:text-cream' => ! request()->routeIs('admin.orders.*'),
+                            ])
+                        >
+                            <svg class="h-5 w-5 text-gold" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                            </svg>
+                            Pedidos
+
+                            @php
+                                $pendingOrdersCount = \App\Models\Order::query()
+                                    ->whereIn('status', [
+                                        \App\Models\Order::STATUS_PENDING,
+                                        \App\Models\Order::STATUS_PAYMENT_REVIEW,
+                                        \App\Models\Order::STATUS_PAYMENT_REJECTED,
+                                    ])
+                                    ->count();
+                            @endphp
+
+                            @if ($pendingOrdersCount > 0)
+                                <span class="ms-auto inline-flex min-w-6 items-center justify-center rounded-full bg-caramel px-1.5 py-0.5 text-[0.65rem] font-bold text-espresso">
+                                    {{ $pendingOrdersCount }}
+                                </span>
+                            @endif
+                        </a>
+                    </div>
+                @endcan
+
                 <p class="mt-8 px-3 text-[0.65rem] font-bold uppercase tracking-[0.24em] text-gold/80">Sitio</p>
 
                 <div class="mt-3 space-y-1">

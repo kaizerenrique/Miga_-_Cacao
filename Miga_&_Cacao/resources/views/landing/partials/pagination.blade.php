@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Paginación del catálogo" class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-espresso/10 pt-6 sm:flex-row">
+    <nav role="navigation" aria-label="Paginación" class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-espresso/10 pt-6 sm:flex-row">
         <p class="text-xs text-chocolate/70">
             Mostrando
             <span class="font-semibold text-espresso">{{ $paginator->firstItem() }}</span>
@@ -7,7 +7,7 @@
             <span class="font-semibold text-espresso">{{ $paginator->lastItem() }}</span>
             de
             <span class="font-semibold text-espresso">{{ $paginator->total() }}</span>
-            productos
+            {{ $itemLabel ?? 'productos' }}
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-1.5">

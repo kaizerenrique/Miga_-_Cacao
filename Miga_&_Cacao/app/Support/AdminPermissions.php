@@ -62,6 +62,12 @@ final class AdminPermissions
 
     public const PAYMENTS_DELETE = 'payments.delete';
 
+    public const ORDERS_VIEW = 'orders.view';
+
+    public const ORDERS_EDIT = 'orders.edit';
+
+    public const ORDERS_PAYMENTS = 'orders.payments';
+
     public const ROLE_ADMIN = 'admin';
 
     public const ROLE_SELLER = 'vendedor';
@@ -101,6 +107,9 @@ final class AdminPermissions
             self::PAYMENTS_CREATE,
             self::PAYMENTS_EDIT,
             self::PAYMENTS_DELETE,
+            self::ORDERS_VIEW,
+            self::ORDERS_EDIT,
+            self::ORDERS_PAYMENTS,
         ];
     }
 
@@ -137,6 +146,9 @@ final class AdminPermissions
             self::PAYMENTS_CREATE => 'Crear métodos de pago',
             self::PAYMENTS_EDIT => 'Editar métodos de pago',
             self::PAYMENTS_DELETE => 'Eliminar métodos de pago',
+            self::ORDERS_VIEW => 'Ver pedidos',
+            self::ORDERS_EDIT => 'Gestionar estados de pedidos',
+            self::ORDERS_PAYMENTS => 'Verificar pagos de pedidos',
         ];
     }
 
@@ -158,6 +170,8 @@ final class AdminPermissions
                 self::PRODUCTS_VIEW,
                 self::PRODUCTS_CREATE,
                 self::PRODUCTS_EDIT,
+                self::ORDERS_VIEW,
+                self::ORDERS_EDIT,
             ],
             self::ROLE_CUSTOMER => [],
         ];
