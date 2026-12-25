@@ -46,8 +46,15 @@ class ProductController extends Controller
     public function create(): View
     {
         return view('admin.products.create', [
-            'product' => new Product(['is_active' => true, 'is_featured' => false, 'sort_order' => 0]),
+            'product' => new Product([
+                'type' => Product::TYPE_INSUMO,
+                'stock' => 0,
+                'is_active' => true,
+                'is_featured' => false,
+                'sort_order' => 0,
+            ]),
             'categories' => $this->allCategories(),
+            'productTypes' => Product::TYPES,
         ]);
     }
 
@@ -57,6 +64,7 @@ class ProductController extends Controller
 
         $product = Product::create([
             'category_id' => $validated['category_id'],
+            ...$this->catalogFields($validated),
             'name' => $validated['name'],
             'short_description' => $validated['short_description'] ?? null,
             'description' => $validated['description'] ?? null,
@@ -77,6 +85,7 @@ class ProductController extends Controller
         return view('admin.products.edit', [
             'product' => $product,
             'categories' => $this->allCategories(),
+            'productTypes' => Product::TYPES,
         ]);
     }
 
@@ -96,6 +105,7 @@ class ProductController extends Controller
 
         $product->update([
             'category_id' => $validated['category_id'],
+            ...$this->catalogFields($validated, $product),
             'name' => $validated['name'],
             'short_description' => $validated['short_description'] ?? null,
             'description' => $validated['description'] ?? null,
@@ -120,6 +130,30 @@ class ProductController extends Controller
         return redirect()
             ->route('admin.products.index')
             ->with('success', "Producto «{$productName}» eliminado correctamente.");
+    }
+
+    /**
+     * @param  array<string, mixed>  $validated
+     * @return array{type: string, unit: ?string, stock: ?int}
+     */
+    private function catalogFields(array $validated, ?Product $product = null): array
+    {
+        $type = $validated['type'] ?? $product?->type ?? Product::TYPE_INSUMO;
+        $unit = trim((string) ($validated['unit'] ?? ''));
+
+        $stock = null;
+
+        if ($type === Product::TYPE_INSUMO) {
+            $stock = array_key_exists('stock', $validated)
+                ? (int) ($validated['stock'] ?? 0)
+                : (int) ($product?->stock ?? 0);
+        }
+
+        return [
+            'type' => $type,
+            'unit' => $unit !== '' ? $unit : null,
+            'stock' => $stock,
+        ];
     }
 
     /**

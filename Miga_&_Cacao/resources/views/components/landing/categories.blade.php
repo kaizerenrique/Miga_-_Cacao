@@ -19,7 +19,7 @@
                         :image-url="$category->image_url"
                         :title="$category->name"
                         :description="$category->description ?? ''"
-                        href="#productos"
+                        :href="route('catalog.index', ['category' => $category->slug])"
                     />
                 @endforeach
             </div>

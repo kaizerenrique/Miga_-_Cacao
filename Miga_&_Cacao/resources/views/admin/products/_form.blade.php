@@ -68,35 +68,84 @@
             </div>
 
             <div>
-                <x-label for="price" value="Precio" />
-                <x-input
-                    id="price"
-                    name="price"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="999999.99"
-                    value="{{ old('price', $product->price ?? '0.00') }}"
-                    class="mt-1 block w-full"
+                <x-label for="type" value="Tipo de producto" />
+                <select
+                    id="type"
+                    name="type"
+                    class="mt-1 block w-full rounded-md border-cacao/30 shadow-sm focus:border-caramel focus:ring-caramel"
                     required
-                />
-                <p class="mt-2 text-xs text-chocolate/70">Precio en dólares (USD). En la tienda se mostrará su equivalente en bolívares según la tasa oficial del BCV.</p>
-                <x-input-error for="price" class="mt-2" />
+                >
+                    @foreach ($productTypes ?? \App\Models\Product::TYPES as $value => $label)
+                        <option value="{{ $value }}" @selected(old('type', $product->type ?? \App\Models\Product::TYPE_INSUMO) === $value)>
+                            {{ $label }}
+                        </option>
+                    @endforeach
+                </select>
+                <p class="mt-2 text-xs text-chocolate/70">«Insumo» controla stock. «Por encargo» se elabora a pedido y no descuenta inventario.</p>
+                <x-input-error for="type" class="mt-2" />
             </div>
 
             <div>
-                <x-label for="sort_order" value="Orden de aparición" />
+                <x-label for="unit" value="Presentación (opcional)" />
                 <x-input
-                    id="sort_order"
-                    name="sort_order"
-                    type="number"
-                    min="0"
-                    max="9999"
-                    value="{{ old('sort_order', $product->sort_order ?? 0) }}"
+                    id="unit"
+                    name="unit"
+                    type="text"
+                    maxlength="50"
+                    value="{{ old('unit', $product->unit) }}"
                     class="mt-1 block w-full"
+                    placeholder="Ej. 1 kg, 500 g, unidad, porción"
                 />
-                <p class="mt-2 text-xs text-chocolate/70">Número menor aparece primero.</p>
-                <x-input-error for="sort_order" class="mt-2" />
+                <x-input-error for="unit" class="mt-2" />
+            </div>
+
+            <div class="grid gap-5 sm:col-span-2 sm:grid-cols-3">
+                <div>
+                    <x-label for="price" value="Precio" />
+                    <x-input
+                        id="price"
+                        name="price"
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        max="999999.99"
+                        value="{{ old('price', $product->price ?? '0.00') }}"
+                        class="mt-1 block w-full"
+                        required
+                    />
+                    <p class="mt-2 text-xs text-chocolate/70">En dólares (USD); se muestra en bolívares según la tasa del BCV.</p>
+                    <x-input-error for="price" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-label for="stock" value="Stock disponible" />
+                    <x-input
+                        id="stock"
+                        name="stock"
+                        type="number"
+                        min="0"
+                        max="999999"
+                        value="{{ old('stock', $product->stock ?? 0) }}"
+                        class="mt-1 block w-full"
+                    />
+                    <p class="mt-2 text-xs text-chocolate/70">Unidades disponibles. Solo aplica a productos tipo insumo.</p>
+                    <x-input-error for="stock" class="mt-2" />
+                </div>
+
+                <div>
+                    <x-label for="sort_order" value="Orden de aparición" />
+                    <x-input
+                        id="sort_order"
+                        name="sort_order"
+                        type="number"
+                        min="0"
+                        max="9999"
+                        value="{{ old('sort_order', $product->sort_order ?? 0) }}"
+                        class="mt-1 block w-full"
+                    />
+                    <p class="mt-2 text-xs text-chocolate/70">Número menor aparece primero.</p>
+                    <x-input-error for="sort_order" class="mt-2" />
+                </div>
             </div>
 
             <div class="sm:col-span-2">

@@ -63,6 +63,74 @@ class ProductManagementTest extends TestCase
         Storage::disk('public')->assertExists($product->image);
     }
 
+    public function test_admin_can_create_insumo_and_made_to_order_products(): void
+    {
+        $category = Category::create(['name' => 'Catálogo']);
+
+        $this->actingAs($this->admin())->post(route('admin.products.store'), [
+            'category_id' => $category->id,
+            'type' => Product::TYPE_INSUMO,
+            'name' => 'Harina premium',
+            'price' => '2.50',
+            'unit' => '1 kg',
+            'stock' => 18,
+            'is_active' => 1,
+            'is_featured' => 0,
+        ])->assertRedirect(route('admin.products.index'));
+
+        $insumo = Product::query()->where('name', 'Harina premium')->firstOrFail();
+
+        $this->assertSame(Product::TYPE_INSUMO, $insumo->type);
+        $this->assertSame('1 kg', $insumo->unit);
+        $this->assertSame(18, $insumo->stock);
+        $this->assertTrue($insumo->isInStock());
+
+        $this->actingAs($this->admin())->post(route('admin.products.store'), [
+            'category_id' => $category->id,
+            'type' => Product::TYPE_POR_ENCARGO,
+            'name' => 'Torta a pedido',
+            'price' => '30.00',
+            'unit' => '12 porciones',
+            'stock' => 9,
+            'is_active' => 1,
+            'is_featured' => 0,
+        ])->assertRedirect(route('admin.products.index'));
+
+        $torta = Product::query()->where('name', 'Torta a pedido')->firstOrFail();
+
+        $this->assertSame(Product::TYPE_POR_ENCARGO, $torta->type);
+        $this->assertNull($torta->stock);
+        $this->assertTrue($torta->isMadeToOrder());
+        $this->assertSame('Hecho por encargo', $torta->stockStatusLabel());
+    }
+
+    public function test_switching_a_product_to_made_to_order_clears_stock(): void
+    {
+        $category = Category::create(['name' => 'Catálogo']);
+        $product = Product::create([
+            'category_id' => $category->id,
+            'name' => 'Brownie',
+            'price' => 5,
+            'type' => Product::TYPE_INSUMO,
+            'stock' => 10,
+        ]);
+
+        $this->actingAs($this->admin())->put(route('admin.products.update', $product), [
+            'category_id' => $category->id,
+            'type' => Product::TYPE_POR_ENCARGO,
+            'name' => 'Brownie',
+            'price' => '5.00',
+            'stock' => 10,
+            'is_active' => 1,
+            'is_featured' => 0,
+        ])->assertRedirect(route('admin.products.index'));
+
+        $product->refresh();
+
+        $this->assertSame(Product::TYPE_POR_ENCARGO, $product->type);
+        $this->assertNull($product->stock);
+    }
+
     public function test_admin_can_update_a_product(): void
     {
         $category = Category::create(['name' => 'Postres']);

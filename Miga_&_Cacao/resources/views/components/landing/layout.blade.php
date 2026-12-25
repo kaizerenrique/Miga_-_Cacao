@@ -34,13 +34,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-ivory font-body text-espresso antialiased selection:bg-caramel/30 selection:text-espresso">
-    <a href="#inicio" class="sr-only z-[60] rounded-full bg-espresso px-5 py-3 text-sm font-bold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+    <a href="#contenido-principal" class="sr-only z-[60] rounded-full bg-espresso px-5 py-3 text-sm font-bold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Saltar al contenido
     </a>
 
     <x-landing.header :logo="$brandLogo" />
 
-    <main>
+    <main id="contenido-principal">
         {{ $slot }}
     </main>
 

@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Livewire\Admin\PaymentMethodsManager;
 use App\Livewire\Admin\StoreAddressForm;
 use App\Livewire\Profile\UpdateProfileInformationForm;
+use App\Models\Category;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Kaizerenrique\Consultabcv\Consultabcv;
 use Livewire\Livewire;
@@ -30,5 +32,14 @@ class AppServiceProvider extends ServiceProvider
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
         Livewire::component('admin.store-address-form', StoreAddressForm::class);
         Livewire::component('admin.payment-methods-manager', PaymentMethodsManager::class);
+
+        View::composer('components.landing.footer', function ($view): void {
+            $view->with('footerCategories', Category::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->take(4)
+                ->get());
+        });
     }
 }

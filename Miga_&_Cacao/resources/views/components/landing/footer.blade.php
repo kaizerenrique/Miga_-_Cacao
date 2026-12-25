@@ -1,10 +1,16 @@
 @props(['logo', 'address' => null, 'reference' => null])
 
+@php
+    $isHome = request()->routeIs('home');
+    $homeUrl = route('home');
+    $sectionUrl = fn (string $hash): string => $isHome ? $hash : $homeUrl.$hash;
+@endphp
+
 <footer class="bg-espresso text-cream">
     <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div class="grid gap-12 lg:grid-cols-[1.25fr_.7fr_.85fr_1fr]">
             <div>
-                <a href="#inicio" class="inline-block" aria-label="Miga & Cacao — Ir al inicio">
+                <a href="{{ $sectionUrl('#inicio') }}" class="inline-block" aria-label="Miga & Cacao — Ir al inicio">
                     <img
                         src="{{ $logo }}"
                         alt="Miga & Cacao"
@@ -58,22 +64,29 @@
             <div>
                 <h3 class="font-display text-lg text-gold">Navegación</h3>
                 <ul class="mt-5 space-y-3 text-sm text-cream/75">
-                    <li><a href="#inicio" class="transition hover:text-gold">Inicio</a></li>
-                    <li><a href="#categorias" class="transition hover:text-gold">Categorías</a></li>
-                    <li><a href="#productos" class="transition hover:text-gold">Productos</a></li>
-                    <li><a href="#nosotros" class="transition hover:text-gold">Nosotros</a></li>
-                    <li><a href="#galeria" class="transition hover:text-gold">Galería</a></li>
-                    <li><a href="#contacto" class="transition hover:text-gold">Contacto</a></li>
+                    <li><a href="{{ $sectionUrl('#inicio') }}" class="transition hover:text-gold">Inicio</a></li>
+                    <li><a href="{{ route('catalog.index') }}" class="transition hover:text-gold">Catálogo</a></li>
+                    <li><a href="{{ $sectionUrl('#categorias') }}" class="transition hover:text-gold">Categorías</a></li>
+                    <li><a href="{{ $sectionUrl('#nosotros') }}" class="transition hover:text-gold">Nosotros</a></li>
+                    <li><a href="{{ $sectionUrl('#galeria') }}" class="transition hover:text-gold">Galería</a></li>
+                    <li><a href="{{ $sectionUrl('#contacto') }}" class="transition hover:text-gold">Contacto</a></li>
                 </ul>
             </div>
 
             <div>
                 <h3 class="font-display text-lg text-gold">Categorías</h3>
                 <ul class="mt-5 space-y-3 text-sm text-cream/75">
-                    <li><a href="#categorias" class="transition hover:text-gold">Insumos para repostería</a></li>
-                    <li><a href="#categorias" class="transition hover:text-gold">Chocolates y coberturas</a></li>
-                    <li><a href="#categorias" class="transition hover:text-gold">Decoración y detalles</a></li>
-                    <li><a href="#contacto" class="transition hover:text-gold">Postres por encargo</a></li>
+                    @forelse ($footerCategories ?? [] as $category)
+                        <li>
+                            <a href="{{ route('catalog.index', ['category' => $category->slug]) }}" class="transition hover:text-gold">
+                                {{ $category->name }}
+                            </a>
+                        </li>
+                    @empty
+                        <li>
+                            <a href="{{ route('catalog.index') }}" class="transition hover:text-gold">Catálogo de productos</a>
+                        </li>
+                    @endforelse
                 </ul>
             </div>
 

@@ -10,7 +10,7 @@
                 description="Postres hechos por encargo, con ingredientes seleccionados y ese toque casero que se nota en cada bocado."
             />
 
-            <a href="#contacto" class="btn-outline-brand shrink-0 self-start lg:self-auto">Hacer un pedido</a>
+            <a href="{{ route('catalog.index') }}" class="btn-outline-brand shrink-0 self-start lg:self-auto">Ver catálogo completo</a>
         </div>
 
         @if ($products->isEmpty())
@@ -27,6 +27,8 @@
                         :description="$product->short_description ?? ''"
                         :price="$product->formattedPrice()"
                         :bs-price="$product->formattedBolivarsPrice($bcvRate)"
+                        :status="$product->stockStatusLabel()"
+                        :href="route('products.show', $product)"
                     />
                 @endforeach
             </div>
@@ -45,8 +47,8 @@
                 <span class="font-display text-xl font-semibold text-espresso">¿Buscas insumos para tu próxima receta?</span><br>
                 También tenemos harinas, coberturas y detalles para tu obrador.
             </p>
-            <a href="#categorias" class="shrink-0 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel">
-                Ver categorías
+            <a href="{{ route('catalog.index') }}" class="shrink-0 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel">
+                Ver catálogo
             </a>
         </div>
     </div>

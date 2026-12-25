@@ -56,6 +56,7 @@
                     <tr>
                         <th scope="col" class="px-6 py-4">Producto</th>
                         <th scope="col" class="px-6 py-4">Categoría</th>
+                        <th scope="col" class="px-6 py-4">Tipo / Stock</th>
                         <th scope="col" class="px-6 py-4 text-right">Precio</th>
                         <th scope="col" class="px-6 py-4">Estado</th>
                         <th scope="col" class="px-6 py-4 text-right">Acciones</th>
@@ -100,6 +101,21 @@
                                 <span class="inline-flex rounded-full bg-cream px-2.5 py-1 text-[0.65rem] font-semibold text-cacao">
                                     {{ $product->category?->name ?? 'Sin categoría' }}
                                 </span>
+                            </td>
+
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span @class([
+                                    'inline-flex rounded-full px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em]',
+                                    'bg-gold/25 text-chocolate' => $product->isMadeToOrder(),
+                                    'bg-cacao/10 text-cacao' => ! $product->isMadeToOrder() && $product->isInStock(),
+                                    'bg-chocolate/10 text-chocolate/60' => ! $product->isMadeToOrder() && ! $product->isInStock(),
+                                ])>
+                                    {{ $product->typeLabel() }}
+                                </span>
+
+                                <p class="mt-1.5 text-xs text-chocolate/65">
+                                    {{ $product->stockStatusLabel() }}
+                                </p>
                             </td>
 
                             <td class="px-6 py-4 text-right whitespace-nowrap">
@@ -147,7 +163,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-6 py-12 text-center">
+                            <td colspan="6" class="px-6 py-12 text-center">
                                 <p class="font-display text-xl font-semibold text-espresso">
                                     {{ $search !== '' || $categoryFilter !== '' ? 'No encontramos productos con esos filtros.' : 'Aún no hay productos registrados.' }}
                                 </p>

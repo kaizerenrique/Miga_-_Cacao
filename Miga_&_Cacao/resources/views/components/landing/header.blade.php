@@ -1,8 +1,15 @@
 @props(['logo'])
 
+@php
+    $isHome = request()->routeIs('home');
+    $homeUrl = route('home');
+    $sectionUrl = fn (string $hash): string => $isHome ? $hash : $homeUrl.$hash;
+    $isCatalogActive = request()->routeIs('catalog.*', 'products.*');
+@endphp
+
 <header data-site-header class="fixed inset-x-0 top-0 z-50 border-b border-espresso/10 bg-cream/95 backdrop-blur-md transition-shadow duration-300">
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:h-24 lg:px-10">
-        <a href="#inicio" class="group flex shrink-0 items-center" aria-label="Miga & Cacao — Ir al inicio">
+        <a href="{{ $sectionUrl('#inicio') }}" class="group flex shrink-0 items-center" aria-label="Miga & Cacao — Ir al inicio">
             <img
                 src="{{ $logo }}"
                 alt="Miga & Cacao — Ingredientes para crear, sabores para disfrutar"
@@ -13,16 +20,16 @@
         </a>
 
         <nav class="hidden items-center gap-7 lg:flex" aria-label="Navegación principal">
-            <a href="#inicio" class="nav-link">Inicio</a>
-            <a href="#categorias" class="nav-link">Categorías</a>
-            <a href="#productos" class="nav-link">Productos</a>
-            <a href="#nosotros" class="nav-link">Nosotros</a>
-            <a href="#galeria" class="nav-link">Galería</a>
-            <a href="#contacto" class="nav-link">Contacto</a>
+            <a href="{{ $sectionUrl('#inicio') }}" class="nav-link">Inicio</a>
+            <a href="{{ route('catalog.index') }}" @class(['nav-link', 'text-cacao after:scale-x-100' => $isCatalogActive])>Catálogo</a>
+            <a href="{{ $sectionUrl('#categorias') }}" class="nav-link">Categorías</a>
+            <a href="{{ $sectionUrl('#nosotros') }}" class="nav-link">Nosotros</a>
+            <a href="{{ $sectionUrl('#galeria') }}" class="nav-link">Galería</a>
+            <a href="{{ $sectionUrl('#contacto') }}" class="nav-link">Contacto</a>
         </nav>
 
         <div class="hidden lg:block">
-            <a href="#contacto" class="btn-brand !px-6 !py-3">Haz tu pedido</a>
+            <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand !px-6 !py-3">Haz tu pedido</a>
         </div>
 
         <button
@@ -44,13 +51,13 @@
 
     <div id="mobile-menu" data-mobile-menu class="hidden border-t border-espresso/10 bg-cream px-5 pb-6 pt-2 shadow-soft sm:px-8 lg:hidden">
         <nav class="flex flex-col" aria-label="Navegación móvil">
-            <a href="#inicio" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Inicio</a>
-            <a href="#categorias" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Categorías</a>
-            <a href="#productos" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Productos</a>
-            <a href="#nosotros" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Nosotros</a>
-            <a href="#galeria" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Galería</a>
-            <a href="#contacto" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Contacto</a>
-            <a href="#contacto" class="btn-brand mt-4 w-full">Haz tu pedido</a>
+            <a href="{{ $sectionUrl('#inicio') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Inicio</a>
+            <a href="{{ route('catalog.index') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Catálogo</a>
+            <a href="{{ $sectionUrl('#categorias') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Categorías</a>
+            <a href="{{ $sectionUrl('#nosotros') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Nosotros</a>
+            <a href="{{ $sectionUrl('#galeria') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Galería</a>
+            <a href="{{ $sectionUrl('#contacto') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Contacto</a>
+            <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand mt-4 w-full">Haz tu pedido</a>
         </nav>
     </div>
 </header>
