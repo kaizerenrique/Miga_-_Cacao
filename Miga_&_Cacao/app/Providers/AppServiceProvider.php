@@ -4,6 +4,10 @@ namespace App\Providers;
 
 use App\Livewire\Admin\PaymentMethodsManager;
 use App\Livewire\Admin\StoreAddressForm;
+use App\Livewire\Cart\CartIndicator;
+use App\Livewire\Cart\CartPage;
+use App\Livewire\Cart\CheckoutForm;
+use App\Livewire\Cart\ProductPurchase;
 use App\Livewire\Profile\UpdateProfileInformationForm;
 use App\Models\Category;
 use Illuminate\Support\Facades\View;
@@ -32,6 +36,10 @@ class AppServiceProvider extends ServiceProvider
         Livewire::component('profile.update-profile-information-form', UpdateProfileInformationForm::class);
         Livewire::component('admin.store-address-form', StoreAddressForm::class);
         Livewire::component('admin.payment-methods-manager', PaymentMethodsManager::class);
+        Livewire::component('cart.cart-indicator', CartIndicator::class);
+        Livewire::component('cart.cart-page', CartPage::class);
+        Livewire::component('cart.product-purchase', ProductPurchase::class);
+        Livewire::component('cart.checkout-form', CheckoutForm::class);
 
         View::composer('components.landing.footer', function ($view): void {
             $view->with('footerCategories', Category::query()

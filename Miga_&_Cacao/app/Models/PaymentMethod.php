@@ -72,4 +72,42 @@ class PaymentMethod extends Model
 
         return $this->typeLabel();
     }
+
+    /**
+     * Public payment details that are safe to show to customers and snapshot
+     * into an order. Secrets such as API credentials are never included.
+     *
+     * @return array<string, mixed>
+     */
+    public function publicConfig(): array
+    {
+        $config = $this->config ?? [];
+
+        return match ($this->type) {
+            self::TYPE_PAGO_MOVIL => [
+                'bank_code' => $config['bank_code'] ?? null,
+                'phone_prefix' => $config['phone_prefix'] ?? null,
+                'phone_number' => $config['phone_number'] ?? null,
+                'document_type' => $config['document_type'] ?? null,
+                'document_number' => $config['document_number'] ?? null,
+                'holder_name' => $config['holder_name'] ?? null,
+            ],
+            self::TYPE_TRANSFER => [
+                'bank_code' => $config['bank_code'] ?? null,
+                'account_number' => $config['account_number'] ?? null,
+                'document_type' => $config['document_type'] ?? null,
+                'document_number' => $config['document_number'] ?? null,
+                'holder_name' => $config['holder_name'] ?? null,
+            ],
+            self::TYPE_PAYPAL => [
+                'email' => $config['email'] ?? null,
+                'mode' => $config['mode'] ?? 'sandbox',
+            ],
+            self::TYPE_BINANCE => [
+                'pay_id' => $config['pay_id'] ?? null,
+                'recipient_name' => $config['recipient_name'] ?? null,
+            ],
+            default => [],
+        };
+    }
 }

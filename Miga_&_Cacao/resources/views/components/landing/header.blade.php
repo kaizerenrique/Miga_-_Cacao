@@ -28,25 +28,29 @@
             <a href="{{ $sectionUrl('#contacto') }}" class="nav-link">Contacto</a>
         </nav>
 
-        <div class="hidden lg:block">
-            <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand !px-6 !py-3">Haz tu pedido</a>
-        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <livewire:cart.cart-indicator />
 
-        <button
-            type="button"
-            data-menu-toggle
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-espresso/15 text-espresso transition hover:border-caramel hover:text-cacao focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel lg:hidden"
-            aria-controls="mobile-menu"
-            aria-expanded="false"
-            aria-label="Abrir menú"
-        >
-            <svg data-menu-open class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-            </svg>
-            <svg data-menu-close class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-            </svg>
-        </button>
+            <div class="hidden lg:block">
+                <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand !px-6 !py-3">Haz tu pedido</a>
+            </div>
+
+            <button
+                type="button"
+                data-menu-toggle
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-espresso/15 text-espresso transition hover:border-caramel hover:text-cacao focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel lg:hidden"
+                aria-controls="mobile-menu"
+                aria-expanded="false"
+                aria-label="Abrir menú"
+            >
+                <svg data-menu-open class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+                </svg>
+                <svg data-menu-close class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
     </div>
 
     <div id="mobile-menu" data-mobile-menu class="hidden border-t border-espresso/10 bg-cream px-5 pb-6 pt-2 shadow-soft sm:px-8 lg:hidden">
@@ -57,6 +61,7 @@
             <a href="{{ $sectionUrl('#nosotros') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Nosotros</a>
             <a href="{{ $sectionUrl('#galeria') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Galería</a>
             <a href="{{ $sectionUrl('#contacto') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Contacto</a>
+            <a href="{{ route('cart.index') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Carrito</a>
             <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand mt-4 w-full">Haz tu pedido</a>
         </nav>
     </div>

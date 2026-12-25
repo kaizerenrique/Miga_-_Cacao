@@ -1,10 +1,5 @@
 @php
     $category = $product->category;
-    $inStock = $product->isInStock();
-    $whatsappMessage = urlencode("Hola, me interesa «{$product->name}» (".route('products.show', $product).'). ¿Me pueden dar más información?');
-    $statusTone = $product->isMadeToOrder()
-        ? 'bg-gold/25 text-chocolate'
-        : ($inStock ? 'bg-cacao/10 text-cacao' : 'bg-chocolate/10 text-chocolate/70');
 @endphp
 
 <x-landing.layout :title="$product->name.' — Miga & Cacao'" :store-address="$storeAddress">
@@ -68,54 +63,8 @@
                         </p>
                     @endif
 
-                    <div class="mt-7 rounded-3xl border border-espresso/10 bg-ivory p-6 shadow-card">
-                        <p class="font-display text-4xl font-semibold text-caramel">
-                            {{ $product->formattedPrice() }}
-                        </p>
-
-                        @if ($bsPrice = $product->formattedBolivarsPrice($bcvRate))
-                            <p class="mt-1 text-base font-semibold text-chocolate/75">{{ $bsPrice }}</p>
-                            <p class="mt-1 text-xs text-chocolate/60">
-                                Calculado a la tasa oficial del BCV del día.
-                            </p>
-                        @endif
-
-                        <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-espresso/10 pt-5">
-                            <span class="rounded-full px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.14em] {{ $statusTone }}">
-                                {{ $product->stockStatusLabel() }}
-                            </span>
-
-                            @if (filled($product->unit))
-                                <span class="text-xs font-semibold text-chocolate/70">
-                                    Presentación: {{ $product->unit }}
-                                </span>
-                            @endif
-                        </div>
-
-                        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-                            <a
-                                href="https://wa.me/584129918810?text={{ $whatsappMessage }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn-brand flex-1"
-                            >
-                                {{ $inStock ? 'Consultar por WhatsApp' : 'Consultar reposición' }}
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                                </svg>
-                            </a>
-
-                            @if ($category)
-                                <a href="{{ route('catalog.index', ['category' => $category->slug]) }}" class="btn-outline-brand flex-1">
-                                    Ver categoría
-                                </a>
-                            @endif
-                        </div>
-
-                        <p class="mt-4 text-xs leading-relaxed text-chocolate/65">
-                            Coordinamos pedidos por WhatsApp, retiro en tienda o delivery según disponibilidad.
-                            Próximamente podrás completar tu compra en línea.
-                        </p>
+                    <div class="mt-7">
+                        <livewire:cart.product-purchase :product="$product" />
                     </div>
 
                     @if ($product->description)

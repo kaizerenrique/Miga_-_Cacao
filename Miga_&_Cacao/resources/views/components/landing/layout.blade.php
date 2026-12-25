@@ -32,6 +32,8 @@
     </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @livewireStyles
 </head>
 <body class="bg-ivory font-body text-espresso antialiased selection:bg-caramel/30 selection:text-espresso">
     <a href="#contenido-principal" class="sr-only z-[60] rounded-full bg-espresso px-5 py-3 text-sm font-bold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
@@ -45,5 +47,7 @@
     </main>
 
     <x-landing.footer :logo="$brandLogo" :address="$storeAddress['formatted'] ?? null" :reference="$storeAddress['reference'] ?? null" />
+
+    @livewireScripts
 </body>
 </html>
