@@ -359,7 +359,7 @@ class CartCheckoutTest extends TestCase
 
     public function test_payment_proof_is_stored_and_confirmation_is_restricted_to_owner(): void
     {
-        Storage::fake('public');
+        Storage::fake('local');
 
         $user = User::factory()->create();
         $otherUser = User::factory()->create();
@@ -380,7 +380,7 @@ class CartCheckoutTest extends TestCase
         $payment = $order->payments()->firstOrFail();
 
         $this->assertNotNull($payment->proof_path);
-        Storage::disk('public')->assertExists($payment->proof_path);
+        Storage::disk('local')->assertExists($payment->proof_path);
 
         $this->actingAs($user)
             ->get(route('orders.confirmation', ['order' => $order]))

@@ -197,7 +197,8 @@ class CheckoutForm extends Component
         ]);
 
         $isDelivery = $validated['deliveryType'] === Order::DELIVERY_COORDINATED;
-        $proofPath = $this->paymentProof?->store('payment-proofs', 'public');
+        $proofDisk = (string) config('orders.proofs.disk', 'local');
+        $proofPath = $this->paymentProof?->store('payment-proofs', $proofDisk);
 
         try {
             $order = app(OrderCheckout::class)->place($user, [
@@ -215,7 +216,7 @@ class CheckoutForm extends Component
             ]);
         } catch (ValidationException $exception) {
             if ($proofPath) {
-                Storage::disk('public')->delete($proofPath);
+                Storage::disk($proofDisk)->delete($proofPath);
             }
 
             foreach ($exception->errors() as $field => $messages) {

@@ -129,14 +129,23 @@
                             @endif
 
                             @if ($proofUrl = $payment->proofUrl())
-                                <a
-                                    href="{{ $proofUrl }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex text-[0.65rem] font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
-                                >
-                                    Ver comprobante
-                                </a>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <a
+                                        href="{{ $proofUrl }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex text-[0.65rem] font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
+                                    >
+                                        Ver comprobante
+                                    </a>
+
+                                    <a
+                                        href="{{ $payment->proofUrl(download: true) }}"
+                                        class="inline-flex text-[0.65rem] font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
+                                    >
+                                        Descargar
+                                    </a>
+                                </div>
                             @endif
                         </div>
 

@@ -94,12 +94,36 @@ class OrderPayment extends Model
         return $details[$key] ?? $default;
     }
 
-    public function proofUrl(): ?string
+    public function proofDisk(): string
+    {
+        return (string) config('orders.proofs.disk', 'local');
+    }
+
+    public function proofExists(): bool
+    {
+        if (blank($this->proof_path)) {
+            return false;
+        }
+
+        return Storage::disk($this->proofDisk())->exists($this->proof_path)
+            || Storage::disk('public')->exists($this->proof_path);
+    }
+
+    public function proofUrl(bool $download = false): ?string
     {
         if (blank($this->proof_path)) {
             return null;
         }
 
-        return Storage::disk('public')->url($this->proof_path);
+        $parameters = [
+            'order' => $this->order_id,
+            'payment' => $this->id,
+        ];
+
+        if ($download) {
+            $parameters['download'] = 1;
+        }
+
+        return route('orders.payments.proof', $parameters);
     }
 }

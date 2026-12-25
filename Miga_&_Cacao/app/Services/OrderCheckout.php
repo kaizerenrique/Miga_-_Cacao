@@ -15,6 +15,7 @@ class OrderCheckout
     public function __construct(
         private readonly Cart $cart,
         private readonly BcvExchangeRate $bcvRate,
+        private readonly OrderNotifier $notifier,
     ) {}
 
     /**
@@ -143,6 +144,8 @@ class OrderCheckout
         });
 
         $this->cart->clear();
+
+        $this->notifier->orderPlaced($order);
 
         return $order;
     }

@@ -169,14 +169,23 @@
                     <x-payment-details :payment="$payment" class="mt-5" />
 
                     @if ($proofUrl = $payment->proofUrl())
-                        <a
-                            href="{{ $proofUrl }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
-                        >
-                            Ver comprobante enviado
-                        </a>
+                        <div class="mt-4 flex flex-wrap items-center gap-4">
+                            <a
+                                href="{{ $proofUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
+                            >
+                                Ver comprobante enviado
+                            </a>
+
+                            <a
+                                href="{{ $payment->proofUrl(download: true) }}"
+                                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
+                            >
+                                Descargar comprobante
+                            </a>
+                        </div>
                     @endif
                 </div>
             @endif

@@ -11,6 +11,8 @@ use Illuminate\Validation\ValidationException;
 
 class OrderManager
 {
+    public function __construct(private readonly OrderNotifier $notifier) {}
+
     public function updateStatus(Order $order, string $status, ?string $adminNotes = null): Order
     {
         if (! array_key_exists($status, Order::STATUSES)) {
@@ -25,7 +27,9 @@ class OrderManager
             ]);
         }
 
-        return DB::transaction(function () use ($order, $status, $adminNotes): Order {
+        $previousStatus = $order->status;
+
+        $updated = DB::transaction(function () use ($order, $status, $adminNotes): Order {
             $locked = Order::query()->lockForUpdate()->findOrFail($order->id);
 
             $notes = $adminNotes !== null ? trim($adminNotes) : '';
@@ -42,11 +46,17 @@ class OrderManager
 
             return $locked->refresh();
         });
+
+        if ($updated->status !== $previousStatus) {
+            $this->notifier->statusUpdated($updated, $previousStatus);
+        }
+
+        return $updated;
     }
 
     public function approvePayment(Order $order, OrderPayment $payment, User $actor, ?string $notes = null): OrderPayment
     {
-        return DB::transaction(function () use ($order, $payment, $actor, $notes): OrderPayment {
+        $approved = DB::transaction(function () use ($order, $payment, $actor, $notes): OrderPayment {
             $lockedOrder = Order::query()->lockForUpdate()->findOrFail($order->id);
             $lockedPayment = $lockedOrder->payments()->findOrFail($payment->id);
 
@@ -74,11 +84,15 @@ class OrderManager
 
             return $lockedPayment;
         });
+
+        $this->notifier->paymentReviewed($order->refresh(), $approved);
+
+        return $approved;
     }
 
     public function rejectPayment(Order $order, OrderPayment $payment, User $actor, ?string $notes = null): OrderPayment
     {
-        return DB::transaction(function () use ($order, $payment, $actor, $notes): OrderPayment {
+        $rejected = DB::transaction(function () use ($order, $payment, $actor, $notes): OrderPayment {
             $lockedOrder = Order::query()->lockForUpdate()->findOrFail($order->id);
             $lockedPayment = $lockedOrder->payments()->findOrFail($payment->id);
 
@@ -106,6 +120,10 @@ class OrderManager
 
             return $lockedPayment;
         });
+
+        $this->notifier->paymentReviewed($order->refresh(), $rejected);
+
+        return $rejected;
     }
 
     private function restoreStock(Order $order): void

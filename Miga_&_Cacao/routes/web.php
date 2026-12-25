@@ -6,6 +6,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ClientOrderController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentProofController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
@@ -21,6 +22,8 @@ Route::middleware([
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::get('/mis-pedidos', [ClientOrderController::class, 'index'])->name('account.orders.index');
     Route::get('/pedidos/{order}/confirmacion', [OrderController::class, 'confirmation'])->name('orders.confirmation');
+    Route::get('/pedidos/{order}/pagos/{payment}/comprobante', [PaymentProofController::class, 'show'])
+        ->name('orders.payments.proof');
 
     Route::get('/dashboard', function () {
         return view('dashboard');
