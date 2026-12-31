@@ -70,6 +70,13 @@
                     <li><a href="{{ $sectionUrl('#nosotros') }}" class="transition hover:text-gold">Nosotros</a></li>
                     <li><a href="{{ $sectionUrl('#galeria') }}" class="transition hover:text-gold">Galería</a></li>
                     <li><a href="{{ $sectionUrl('#contacto') }}" class="transition hover:text-gold">Contacto</a></li>
+                    @auth
+                        <li><a href="{{ route('dashboard') }}" class="transition hover:text-gold">Mi panel</a></li>
+                        <li><a href="{{ route('account.orders.index') }}" class="transition hover:text-gold">Mis pedidos</a></li>
+                    @else
+                        <li><a href="{{ route('login') }}" class="transition hover:text-gold">Iniciar sesión</a></li>
+                        <li><a href="{{ route('register') }}" class="transition hover:text-gold">Crear cuenta</a></li>
+                    @endauth
                 </ul>
             </div>
 

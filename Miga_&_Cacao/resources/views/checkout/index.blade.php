@@ -1,4 +1,8 @@
-<x-landing.layout title="Checkout — Miga & Cacao" :store-address="$storeAddress">
+<x-landing.layout
+    title="Checkout — Miga & Cacao"
+    robots="noindex, nofollow"
+    :store-address="$storeAddress"
+>
     <section class="relative overflow-hidden bg-cream pb-12 pt-28 lg:pb-16 lg:pt-36">
         <div class="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-caramel/10 blur-3xl" aria-hidden="true"></div>
 

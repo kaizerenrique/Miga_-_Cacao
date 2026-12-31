@@ -2,9 +2,18 @@
     $pageTitle = $selectedCategory ? $selectedCategory->name : 'Catálogo de productos';
     $hasFilters = filled($search) || $selectedCategory || filled($type);
     $typeOptions = ['' => 'Todos'] + \App\Models\Product::TYPES;
+    $catalogDescription = $selectedCategory?->description ?: 'Insumos seleccionados para tus recetas y postres artesanales hechos por encargo.';
+    $catalogCanonical = $selectedCategory
+        ? route('catalog.index', ['category' => $selectedCategory->slug])
+        : route('catalog.index');
 @endphp
 
-<x-landing.layout title="Catálogo — Miga & Cacao" :store-address="$storeAddress">
+<x-landing.layout
+    :title="$pageTitle.' — Miga & Cacao'"
+    :description="\Illuminate\Support\Str::limit($catalogDescription, 155)"
+    :canonical="$catalogCanonical"
+    :store-address="$storeAddress"
+>
     <section class="relative overflow-hidden bg-cream pb-14 pt-28 lg:pb-20 lg:pt-36">
         <div class="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
 

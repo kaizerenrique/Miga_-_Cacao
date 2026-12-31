@@ -1,8 +1,36 @@
 @php
     $category = $product->category;
+    $metaDescription = $product->short_description
+        ?: \Illuminate\Support\Str::limit((string) $product->description, 155)
+        ?: 'Insumos de repostería y postres artesanales de Miga & Cacao.';
+
+    $productSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $product->name,
+        'description' => $metaDescription,
+        'image' => [$product->image_url],
+        'sku' => 'MC-'.$product->id,
+        'brand' => ['@type' => 'Brand', 'name' => 'Miga & Cacao'],
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => route('products.show', $product),
+            'price' => number_format((float) $product->price, 2, '.', ''),
+            'priceCurrency' => 'USD',
+            'availability' => $product->isInStock() ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        ],
+    ];
 @endphp
 
-<x-landing.layout :title="$product->name.' — Miga & Cacao'" :store-address="$storeAddress">
+<x-landing.layout
+    :title="$product->name.' — Miga & Cacao'"
+    :description="\Illuminate\Support\Str::limit($metaDescription, 155)"
+    :image="$product->image_url"
+    :canonical="route('products.show', $product)"
+    og-type="product"
+    :json-ld="$productSchema"
+    :store-address="$storeAddress"
+>
     <section class="relative overflow-hidden bg-cream pb-16 pt-28 lg:pb-24 lg:pt-36">
         <div class="pointer-events-none absolute -left-24 bottom-0 h-96 w-96 rounded-full bg-caramel/10 blur-3xl" aria-hidden="true"></div>
 

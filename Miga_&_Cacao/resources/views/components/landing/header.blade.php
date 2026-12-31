@@ -30,6 +30,7 @@
 
         <div class="flex items-center gap-2 sm:gap-3">
             <livewire:cart.cart-indicator />
+            <x-landing.account-menu />
 
             <div class="hidden lg:block">
                 <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand !px-6 !py-3">Haz tu pedido</a>
@@ -61,7 +62,25 @@
             <a href="{{ $sectionUrl('#nosotros') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Nosotros</a>
             <a href="{{ $sectionUrl('#galeria') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Galería</a>
             <a href="{{ $sectionUrl('#contacto') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Contacto</a>
-            <a href="{{ route('cart.index') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Carrito</a>
+            <a href="{{ route('cart.index') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Carrito</a>
+
+            @auth
+                <a href="{{ route('dashboard') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Mi panel</a>
+                <a href="{{ route('account.orders.index') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Mis pedidos</a>
+                @if (Route::has('profile.show'))
+                    <a href="{{ route('profile.show') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Mi perfil</a>
+                @endif
+                <form method="POST" action="{{ route('logout') }}" class="border-b border-espresso/10 py-3.5">
+                    @csrf
+                    <button type="submit" class="w-full text-left text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">
+                        Cerrar sesión
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="border-b border-espresso/10 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Iniciar sesión</a>
+                <a href="{{ route('register') }}" class="py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-chocolate transition hover:text-cacao">Crear cuenta</a>
+            @endauth
+
             <a href="{{ $sectionUrl('#contacto') }}" class="btn-brand mt-4 w-full">Haz tu pedido</a>
         </nav>
     </div>

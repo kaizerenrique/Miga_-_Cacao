@@ -1,7 +1,11 @@
 @use('App\Models\Order')
 @use('App\Support\Currency')
 
-<x-landing.layout :title="'Pedido '.$order->number.' — Miga & Cacao'" :store-address="$storeAddress">
+<x-landing.layout
+    :title="'Pedido '.$order->number.' — Miga & Cacao'"
+    robots="noindex, nofollow"
+    :store-address="$storeAddress"
+>
     <section class="relative overflow-hidden bg-cream pb-12 pt-28 lg:pb-16 lg:pt-36">
         <div class="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
 
