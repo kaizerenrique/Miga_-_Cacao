@@ -26,6 +26,18 @@
 
     <section class="bg-ivory py-12 lg:py-16">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            @if (session('success'))
+                <div role="status" class="mb-6 rounded-2xl border border-cacao/20 bg-cacao/10 px-5 py-4 text-sm font-medium text-cacao">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if (session('warning'))
+                <div role="alert" class="mb-6 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-4 text-sm font-medium text-chocolate">
+                    {{ session('warning') }}
+                </div>
+            @endif
+
             @if (session('error'))
                 <div role="alert" class="mb-6 rounded-2xl border border-gold/40 bg-gold/10 px-5 py-4 text-sm font-medium text-chocolate">
                     {{ session('error') }}

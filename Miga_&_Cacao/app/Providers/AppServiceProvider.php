@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Livewire\Account\AddressBook;
 use App\Livewire\Admin\PaymentMethodsManager;
 use App\Livewire\Admin\StoreAddressForm;
 use App\Livewire\Cart\CartIndicator;
@@ -40,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
         Livewire::component('cart.cart-page', CartPage::class);
         Livewire::component('cart.product-purchase', ProductPurchase::class);
         Livewire::component('cart.checkout-form', CheckoutForm::class);
+        Livewire::component('account.address-book', AddressBook::class);
 
         View::composer('components.landing.footer', function ($view): void {
             $view->with('footerCategories', Category::query()

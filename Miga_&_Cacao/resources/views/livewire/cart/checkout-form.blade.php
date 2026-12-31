@@ -128,34 +128,119 @@
             @endif
 
             @if ($deliveryType === Order::DELIVERY_COORDINATED)
-                <div class="mt-5 space-y-5 rounded-2xl border border-espresso/10 bg-cream/40 p-5">
-                    <div>
-                        <x-label for="checkout-address" value="Dirección de entrega" />
-                        <textarea
-                            id="checkout-address"
-                            wire:model="deliveryAddress"
-                            rows="2"
-                            maxlength="500"
-                            required
-                            class="mt-1 block w-full rounded-md border-cacao/30 shadow-sm focus:border-caramel focus:ring-caramel"
-                            placeholder="Calle, edificio, piso, local..."
-                        ></textarea>
-                        <x-input-error for="deliveryAddress" class="mt-2" />
-                    </div>
+                @php
+                    $savedAddresses = $this->addresses;
+                @endphp
 
-                    <div>
-                        <x-label for="checkout-address-reference" value="Punto de referencia (opcional)" />
-                        <x-input
-                            id="checkout-address-reference"
-                            type="text"
-                            wire:model="deliveryReference"
-                            class="mt-1 block w-full"
-                            maxlength="500"
-                            placeholder="Frente a la plaza, al lado de..."
-                        />
-                        <x-input-error for="deliveryReference" class="mt-2" />
+                @if ($savedAddresses->isNotEmpty())
+                    <div class="mt-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <p class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-cacao">
+                                Mis direcciones guardadas
+                            </p>
+                            <a
+                                href="{{ route('profile.show') }}#direcciones"
+                                class="text-xs font-semibold text-cacao underline decoration-caramel decoration-2 underline-offset-4 transition hover:text-caramel"
+                            >
+                                Administrar direcciones
+                            </a>
+                        </div>
+
+                        @foreach ($savedAddresses as $address)
+                            @php
+                                $addressSummary = $address->summary();
+                            @endphp
+
+                            <label
+                                wire:key="checkout-address-{{ $address->id }}"
+                                @class([
+                                    'flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-4 text-sm transition',
+                                    'border-espresso bg-espresso/5 ring-1 ring-espresso/20' => (string) $selectedAddressId === (string) $address->id,
+                                    'border-espresso/15 hover:border-caramel' => (string) $selectedAddressId !== (string) $address->id,
+                                ])
+                            >
+                                <input
+                                    type="radio"
+                                    wire:model.live="selectedAddressId"
+                                    value="{{ $address->id }}"
+                                    class="mt-0.5 h-4 w-4 border-cacao/40 text-caramel focus:ring-caramel"
+                                >
+                                <span class="min-w-0 flex-1">
+                                    <span class="flex flex-wrap items-center gap-2">
+                                        <span class="font-semibold text-espresso">{{ $address->displayLabel() }}</span>
+                                        @if ($address->is_default)
+                                            <span class="rounded-full bg-gold/25 px-2.5 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-chocolate">
+                                                Principal
+                                            </span>
+                                        @endif
+                                    </span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-chocolate/70">
+                                        {{ $addressSummary['formatted'] }}
+                                    </span>
+                                    @if ($addressSummary['reference'])
+                                        <span class="mt-0.5 block text-xs text-chocolate/60">
+                                            Referencia: {{ $addressSummary['reference'] }}
+                                        </span>
+                                    @endif
+                                </span>
+                            </label>
+                        @endforeach
+
+                        <label
+                            @class([
+                                'flex cursor-pointer items-start gap-3 rounded-2xl border px-4 py-4 text-sm transition',
+                                'border-espresso bg-espresso/5 ring-1 ring-espresso/20' => blank($selectedAddressId),
+                                'border-espresso/15 hover:border-caramel' => filled($selectedAddressId),
+                            ])
+                        >
+                            <input
+                                type="radio"
+                                wire:model.live="selectedAddressId"
+                                value=""
+                                class="mt-0.5 h-4 w-4 border-cacao/40 text-caramel focus:ring-caramel"
+                            >
+                            <span class="min-w-0 flex-1">
+                                <span class="font-semibold text-espresso">Usar otra dirección</span>
+                                <span class="mt-0.5 block text-xs leading-relaxed text-chocolate/65">
+                                    Escribe una dirección distinta para este pedido.
+                                </span>
+                            </span>
+                        </label>
+
+                        <x-input-error for="selectedAddressId" class="mt-2" />
                     </div>
-                </div>
+                @endif
+
+                @if ($savedAddresses->isEmpty() || blank($selectedAddressId))
+                    <div class="mt-5 space-y-5 rounded-2xl border border-espresso/10 bg-cream/40 p-5">
+                        <div>
+                            <x-label for="checkout-address" value="Dirección de entrega" />
+                            <textarea
+                                id="checkout-address"
+                                wire:model="deliveryAddress"
+                                rows="2"
+                                maxlength="500"
+                                required
+                                class="mt-1 block w-full rounded-md border-cacao/30 shadow-sm focus:border-caramel focus:ring-caramel"
+                                placeholder="Calle, edificio, piso, local..."
+                            ></textarea>
+                            <x-input-error for="deliveryAddress" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <x-label for="checkout-address-reference" value="Punto de referencia (opcional)" />
+                            <x-input
+                                id="checkout-address-reference"
+                                type="text"
+                                wire:model="deliveryReference"
+                                class="mt-1 block w-full"
+                                maxlength="500"
+                                placeholder="Frente a la plaza, al lado de..."
+                            />
+                            <x-input-error for="deliveryReference" class="mt-2" />
+                        </div>
+                    </div>
+                @endif
             @endif
 
             <div class="mt-5">

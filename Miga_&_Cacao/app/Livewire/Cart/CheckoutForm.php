@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Cart;
 
+use App\Models\CustomerAddress;
 use App\Models\Order;
 use App\Models\PaymentMethod;
 use App\Models\PhoneNumber;
@@ -36,6 +37,8 @@ class CheckoutForm extends Component
 
     public string $deliveryReference = '';
 
+    public string $selectedAddressId = '';
+
     public string $customerNotes = '';
 
     public ?string $paymentMethodId = null;
@@ -60,6 +63,9 @@ class CheckoutForm extends Component
                 $this->phonePrefix = $phone->prefix;
                 $this->phoneNumber = $phone->number;
             }
+
+            $defaultAddressId = $user->addresses()->ordered()->value('id');
+            $this->selectedAddressId = $defaultAddressId ? (string) $defaultAddressId : '';
         }
 
         $defaultMethodId = PaymentMethod::query()
@@ -69,6 +75,17 @@ class CheckoutForm extends Component
             ->value('id');
 
         $this->paymentMethodId = $defaultMethodId ? (string) $defaultMethodId : null;
+    }
+
+    /**
+     * @return Collection<int, CustomerAddress>
+     */
+    #[Computed]
+    public function addresses(): Collection
+    {
+        $user = auth()->user();
+
+        return $user ? $user->addresses()->ordered()->get() : Collection::make();
     }
 
     /**
@@ -136,7 +153,12 @@ class CheckoutForm extends Component
 
     public function updatedDeliveryType(): void
     {
-        $this->resetErrorBag(['deliveryAddress', 'deliveryReference']);
+        $this->resetErrorBag(['deliveryAddress', 'deliveryReference', 'selectedAddressId']);
+    }
+
+    public function updatedSelectedAddressId(): void
+    {
+        $this->resetErrorBag(['deliveryAddress', 'deliveryReference', 'selectedAddressId']);
     }
 
     public function bankName(?string $code): string
@@ -165,21 +187,34 @@ class CheckoutForm extends Component
             return;
         }
 
-        $validated = $this->validate([
+        $isDelivery = $this->deliveryType === Order::DELIVERY_COORDINATED;
+        $usesSavedAddress = $isDelivery && filled($this->selectedAddressId);
+
+        $rules = [
             'customerName' => ['required', 'string', 'max:255'],
             'customerEmail' => ['required', 'email', 'max:255'],
             'phonePrefix' => ['required', 'string', Rule::in(PhoneNumber::PREFIXES)],
             'phoneNumber' => ['required', 'string', 'regex:/^\d{7}$/'],
             'deliveryType' => ['required', Rule::in(array_keys(Order::DELIVERY_TYPES))],
-            'deliveryAddress' => ['nullable', 'required_if:deliveryType,'.Order::DELIVERY_COORDINATED, 'string', 'max:500'],
-            'deliveryReference' => ['nullable', 'string', 'max:500'],
             'customerNotes' => ['nullable', 'string', 'max:1000'],
             'paymentMethodId' => ['required', Rule::exists('payment_methods', 'id')->where('is_active', true)],
             'paymentReference' => ['required', 'string', 'max:255'],
             'paymentProof' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:4096'],
-        ], [
+        ];
+
+        if ($usesSavedAddress) {
+            $rules['selectedAddressId'] = ['required', Rule::exists('customer_addresses', 'id')->where('user_id', $user->id)];
+            $rules['deliveryAddress'] = ['nullable', 'string', 'max:500'];
+            $rules['deliveryReference'] = ['nullable', 'string', 'max:500'];
+        } else {
+            $rules['deliveryAddress'] = ['nullable', 'required_if:deliveryType,'.Order::DELIVERY_COORDINATED, 'string', 'max:500'];
+            $rules['deliveryReference'] = ['nullable', 'string', 'max:500'];
+        }
+
+        $validated = $this->validate($rules, [
             'phoneNumber.regex' => 'El número de teléfono debe contener exactamente 7 dígitos.',
             'deliveryAddress.required_if' => 'Indica la dirección de entrega para el delivery coordinado.',
+            'selectedAddressId.exists' => 'Selecciona una dirección válida de tu cuenta.',
             'paymentReference.required' => 'Ingresa la referencia del pago.',
             'paymentMethodId.exists' => 'Selecciona un método de pago activo.',
         ], [
@@ -188,6 +223,7 @@ class CheckoutForm extends Component
             'phonePrefix' => 'prefijo telefónico',
             'phoneNumber' => 'número de teléfono',
             'deliveryType' => 'tipo de entrega',
+            'selectedAddressId' => 'dirección guardada',
             'deliveryAddress' => 'dirección de entrega',
             'deliveryReference' => 'punto de referencia',
             'customerNotes' => 'notas',
@@ -196,7 +232,17 @@ class CheckoutForm extends Component
             'paymentProof' => 'comprobante',
         ]);
 
-        $isDelivery = $validated['deliveryType'] === Order::DELIVERY_COORDINATED;
+        $selectedAddress = $usesSavedAddress
+            ? $user->addresses()->find($validated['selectedAddressId'])
+            : null;
+
+        $deliveryAddress = $isDelivery
+            ? ($selectedAddress ? $selectedAddress->formatted() : ($validated['deliveryAddress'] ?? null))
+            : null;
+        $deliveryReference = $isDelivery
+            ? ($selectedAddress ? $selectedAddress->address_reference : ($validated['deliveryReference'] ?? null))
+            : null;
+
         $proofDisk = (string) config('orders.proofs.disk', 'local');
         $proofPath = $this->paymentProof?->store('payment-proofs', $proofDisk);
 
@@ -207,8 +253,8 @@ class CheckoutForm extends Component
                 'phone_prefix' => $validated['phonePrefix'],
                 'phone_number' => $validated['phoneNumber'],
                 'delivery_type' => $validated['deliveryType'],
-                'delivery_address' => $isDelivery ? ($validated['deliveryAddress'] ?? null) : null,
-                'delivery_reference' => $isDelivery ? ($validated['deliveryReference'] ?? null) : null,
+                'delivery_address' => $deliveryAddress,
+                'delivery_reference' => $deliveryReference,
                 'customer_notes' => $validated['customerNotes'] ?? null,
                 'payment_method_id' => (int) $validated['paymentMethodId'],
                 'payment_reference' => $validated['paymentReference'],

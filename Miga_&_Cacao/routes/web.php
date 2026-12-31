@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountDashboardController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
@@ -21,11 +22,10 @@ Route::middleware([
 ])->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::get('/mis-pedidos', [ClientOrderController::class, 'index'])->name('account.orders.index');
+    Route::post('/mis-pedidos/{order}/repetir', [ClientOrderController::class, 'repeat'])->name('account.orders.repeat');
     Route::get('/pedidos/{order}/confirmacion', [OrderController::class, 'confirmation'])->name('orders.confirmation');
     Route::get('/pedidos/{order}/pagos/{payment}/comprobante', [PaymentProofController::class, 'show'])
         ->name('orders.payments.proof');
 
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [AccountDashboardController::class, 'index'])->name('dashboard');
 });

@@ -83,6 +83,20 @@
                                     <a href="{{ route('orders.confirmation', ['order' => $order]) }}" class="btn-outline-brand !px-5 !py-2.5 !text-[0.65rem]">
                                         Ver detalle
                                     </a>
+
+                                    <form
+                                        method="POST"
+                                        action="{{ route('account.orders.repeat', $order) }}"
+                                        onsubmit="return confirm('¿Agregar los productos de este pedido a tu carrito?');"
+                                    >
+                                        @csrf
+                                        <button
+                                            type="submit"
+                                            class="inline-flex items-center justify-center rounded-full border border-espresso/15 px-5 py-2.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-cacao transition hover:border-caramel hover:text-caramel focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel"
+                                        >
+                                            Repetir pedido
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
                         </article>

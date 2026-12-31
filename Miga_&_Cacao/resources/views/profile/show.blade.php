@@ -11,6 +11,12 @@
                 @livewire('profile.update-profile-information-form')
 
                 <x-section-border />
+
+                <div id="direcciones" class="mt-10 sm:mt-0">
+                    @livewire('account.address-book')
+                </div>
+
+                <x-section-border />
             @endif
 
             @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::updatePasswords()))
